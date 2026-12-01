@@ -3,256 +3,247 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Boîte à outils IA</title>
+<title>Mes outils IA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-/* VOICE work: an installation datasheet, dense and exact
-   IDEA a technical wiring sheet: each tool is a numbered part, the setup is a line of stations
-   PICTURE the setup route drawn as one cobalt rail with six stations and the parts plugged under each
-   COLOUR white / cobalt #1240e0 strip / pale #eef2ff zones / black ink / red only for danger
-   TYPE Space Grotesk 600 + Inter
-   LAYOUT strip title, full-width rail, filters, card grid; one column under 600px */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d14,#e8ebf5);--mut:light-dark(#4a5063,#a3a9bd);--blue:light-dark(#1240e0,#5b7cff);--pale:light-dark(#eef2ff,#121a33);--line:light-dark(#d6dcef,#25304f);--red:light-dark(#c8271d,#ff6b5e);--card:light-dark(#ffffff,#0f1426)}
+/* VOICE everyday guide, calm and friendly, written for a beginner
+   IDEA an assembly booklet: words first, then numbered stages, each part with "what it is" and "how to get it"
+   PICTURE the route of seven stages drawn as big stacked tiles you can tap
+   COLOUR white ground, warm ink, Claude orange #d9541e as the one accent, dark code plates
+   TYPE Plus Jakarta Sans 800 + 400, JetBrains Mono for commands
+   LAYOUT hero title over the route tiles; then one readable column of tool sheets, two per row on wide screens */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111113);--soft:light-dark(#f4f4f5,#1b1b1e);--ink:light-dark(#18140f,#f1eeea);--mut:light-dark(#5b5650,#a9a49d);--or:light-dark(#d9541e,#ff7a45);--orl:light-dark(#fdeee6,#3a2015);--line:light-dark(#e4e2df,#2c2c30);--card:light-dark(#ffffff,#161618);--red:light-dark(#c42b1c,#ff6b5e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
-h2{font-size:clamp(26px,3.4vw,36px);text-wrap:balance}
-h3{font-size:19px}
-a{color:var(--blue)}
-.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
-.in{max-width:1240px;margin:0 auto}
-.strip{background:#1240e0;color:#fff;padding-block:clamp(26px,4vw,44px)}
-.strip h1{font-size:clamp(32px,5vw,52px);max-width:16ch}
-.strip p{max-width:62ch;margin:12px 0 0;color:#dfe6ff}
-.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin-top:22px}
-.figs div{border:1px solid #ffffff55;padding:10px 12px}
-.figs b{display:block;font:600 clamp(26px,3vw,34px)/1 "Space Grotesk",sans-serif}
-.figs span{font-size:13px;color:#dfe6ff}
-.rail{background:var(--pale)}
-.lead{color:var(--mut);max-width:70ch;margin:8px 0 22px}
-.route{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;position:relative}
-.st{position:relative;padding:0 10px 0 0}
-.st::before{content:"";position:absolute;left:0;right:0;top:17px;height:6px;background:var(--blue)}
-.st:last-child::before{right:auto;width:20px}
-.dot{position:relative;width:40px;height:40px;border-radius:50%;background:var(--bg);border:6px solid var(--blue);display:grid;place-items:center;font:700 15px "Space Grotesk",sans-serif}
-.st h3{margin:12px 0 4px;font-size:17px}
-.st p{margin:0 0 8px;font-size:14px;color:var(--mut)}
-.st ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:5px}
-.st li{background:var(--card);border:1px solid var(--line);padding:6px 9px;font-size:14px;line-height:1.3}
-.st li small{display:block;color:var(--mut);font-size:13px}
-.or{border-style:dashed!important}
-@media(max-width:900px){.route{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:26px}}
-@media(max-width:600px){.route{grid-template-columns:1fr;row-gap:0}.st{padding:0 0 22px 56px}.st::before{left:17px;right:auto;top:0;bottom:0;width:6px;height:auto}.dot{position:absolute;left:0;top:0}.st h3{margin-top:6px}.st:last-child::before{display:none}}
-.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
-.bar .in{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.bar input{font:16px Inter,sans-serif;padding:10px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);flex:1 1 220px;min-height:44px}
-.chip{font:500 14px Inter,sans-serif;min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
-.chip:focus-visible,.bar input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.grp{display:flex;flex-wrap:wrap;gap:6px}
-.count{font-size:14px;color:var(--mut);margin:0 0 14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:8px}
-.card header{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
-.tag{font-size:13px;font-weight:600;padding:3px 8px;white-space:nowrap;border:1.5px solid var(--blue)}
-.t-free{background:var(--blue);color:#fff}.t-mix{color:var(--blue)}.t-paid{background:var(--ink);color:var(--bg);border-color:var(--ink)}.t-risk{background:var(--red);border-color:var(--red);color:#fff}
-.dom{font-size:13px;color:var(--mut)}
-.card p{margin:0;font-size:15px}
-.card .k{font-weight:600}
-.you{background:var(--pale);padding:8px 10px;font-size:14px}
-.warn{font-size:14px;border-left:3px solid var(--red);padding-left:9px}
-.meta{font-size:13px;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:auto}
-code{font-size:13px;background:var(--pale);padding:1px 4px;overflow-wrap:anywhere}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-@media(max-width:760px){.two{grid-template-columns:1fr}}
-.tips{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:12px}
-.tips li{border-top:4px solid var(--blue);background:var(--card);padding:12px 14px;font-size:15px}
-.tips b{display:block;font-family:"Space Grotesk",sans-serif;font-size:17px;margin-bottom:4px}
-.red{background:light-dark(#fff1ef,#240f10)}
-.red .tips li{border-top-color:var(--red)}
-.cols{columns:2 220px;column-gap:24px;padding-left:1.3em;margin:10px 0 0;font-size:15px}
-.cols li{break-inside:avoid;margin-bottom:4px}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.5vw,56px);font-weight:800}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:800}
+h3{font-size:21px;font-weight:800}
+a{color:var(--or)}
+p{margin:0}
+.band{padding-block:clamp(32px,5vw,64px);padding-inline:max(5vw,16px)}
+.in{max-width:1120px;margin:0 auto}
+.soft{background:var(--soft)}
+.lead{font-size:19px;color:var(--mut);max-width:60ch;margin-top:12px}
+.hero .lead{font-size:20px}
+.route{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:32px}
+.tile{display:flex;flex-direction:column;gap:6px;padding:18px;background:var(--soft);color:var(--ink);text-decoration:none;border-radius:14px;min-height:150px;transition:transform .15s}
+.tile:hover{transform:translateY(-3px)}
+.tile b{font-size:44px;line-height:1;color:var(--or);font-weight:800}
+.tile strong{font-size:19px}
+.tile span{font-size:15px;color:var(--mut)}
+.tile.go{background:var(--or);color:#fff}.tile.go b,.tile.go span{color:#fff}
+@media(max-width:600px){.route{grid-template-columns:1fr;gap:8px}.tile{display:grid;grid-template-columns:44px 1fr;column-gap:12px;min-height:0;padding:12px 14px}.tile b{grid-row:span 2;font-size:34px;align-self:center}.tile strong{font-size:17px}.tile span{font-size:14px}}
+nav{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .in{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);scrollbar-width:none}
+nav a{flex:none;padding:10px 14px;border-radius:99px;color:var(--ink);text-decoration:none;font-size:15px;font-weight:500;min-height:44px;display:flex;align-items:center}
+nav a:hover{background:var(--soft)}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin-top:24px}
+.word{background:var(--card);border-radius:14px;padding:18px}
+.word h3{font-size:19px;margin-bottom:6px}
+.word p{font-size:16px;color:var(--mut)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.lab{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.l-web{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.l-app{background:var(--orl);color:var(--or)}
+.l-term{background:#18140f;color:#fff}
+.l-cc{background:var(--or);color:#fff}
+.l-pr{background:var(--orl);color:var(--ink);border:1px dashed var(--or)}
+.stage{border-top:1px solid var(--line)}
+.stage .head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start;margin-bottom:24px}
+.num{font-size:clamp(56px,8vw,88px);font-weight:800;line-height:.85;color:var(--or)}
+.sheets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:860px){.sheets{grid-template-columns:1fr}}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.soft .sheet{border-color:transparent}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 12px;align-items:flex-start}.top>div{flex:1 1 200px}
+.price{font-size:14px;font-weight:700;padding:4px 10px;border-radius:99px;white-space:nowrap}
+.p-free{background:#18140f;color:#fff}.p-mix{background:var(--orl);color:var(--or)}.p-paid{background:var(--or);color:#fff}
+:root[data-theme=dark] .p-free{background:#f1eeea;color:#18140f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .p-free{background:#f1eeea;color:#18140f}}
+.cost{font-size:15px;color:var(--mut);margin-top:2px}
+.what{font-size:17px}
+.you{font-size:16px;background:var(--orl);border-radius:10px;padding:10px 12px}
+.you b{color:var(--or)}
+.how h4{margin:4px 0 8px;font-size:16px}
+.how ol{margin:0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:10px}
+.how li{counter-increment:s;position:relative;padding-left:34px;font-size:16px}
+.how li::before{content:counter(s);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--soft);font-size:13px;font-weight:700;display:grid;place-items:center}
+.how .lab{margin-right:6px}
+.code{position:relative;margin-top:6px;background:#18140f;color:#f6f1ea;border-radius:10px;padding:12px 58px 12px 14px;font:14px/1.6 "JetBrains Mono",ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.cp{position:absolute;top:6px;right:6px;min-height:36px;padding:0 10px;border:0;border-radius:8px;background:#ffffff1f;color:#fff;font:600 13px "Plus Jakarta Sans",sans-serif;cursor:pointer}
+.cp:focus-visible,nav a:focus-visible,.tile:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.warn{font-size:15px;color:var(--ink);background:light-dark(#fff3f1,#2a1513);border-radius:10px;padding:10px 12px}
+.warn b{color:var(--red)}
+.link{font-size:15px;font-weight:700;margin-top:auto}
+.or{font-size:15px;font-weight:700;color:var(--or);margin-bottom:12px}
+.tips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px;margin-top:24px}
+.tip{background:var(--card);border-radius:14px;padding:18px}
+.tip h3{font-size:18px;margin-bottom:6px}
+.tip p{font-size:16px;color:var(--mut)}
+.bad .tip{background:light-dark(#fff3f1,#22120f)}
+.bad .tip h3{color:var(--red)}
+details{margin-top:14px;background:var(--card);border-radius:14px}
+summary{cursor:pointer;padding:16px 18px;font-weight:700;min-height:44px}
+details>div{padding:0 18px 18px}
 .scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:14px}
-th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-family:"Space Grotesk",sans-serif}
-details{margin-top:18px;border:1px solid var(--line);background:var(--card)}
-summary{cursor:pointer;padding:12px 14px;font-weight:600;min-height:44px}
-details>div{padding:0 14px 14px}
-.ok{color:var(--blue);font-weight:600}.ko{color:var(--red);font-weight:600}
-footer{background:#1240e0;color:#dfe6ff;font-size:14px}
-@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;gap:12px;border:0;padding:2px 0}.stack td::before{content:attr(data-l);flex:0 0 6.5em;color:var(--mut)}}
-@media(prefers-reduced-motion:no-preference){.card{animation:up .3s ease both}@keyframes up{from{opacity:0;transform:translateY(6px)}}}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.cols{columns:2 220px;column-gap:24px;padding-left:1.3em;margin:8px 0 0}
+footer{font-size:15px;color:var(--mut)}
+@media(max-width:600px){body{font-size:16px}.sheet{padding:16px}.code{margin-left:-34px;padding-right:12px;padding-top:44px}.cp{top:6px;right:6px}.stage .head{grid-template-columns:1fr;gap:6px}.lead,.hero .lead{font-size:17px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;gap:10px;border:0;padding:2px 0}.stack td::before{content:attr(data-l);flex:0 0 6em;color:var(--mut)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tile{transition:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 
-<section class="strip band"><div class="in">
-<h1>Ta boîte à outils IA, triée et mise en ordre</h1>
-<p>29 vidéos, 2 captures et 13 liens analysés : chaque outil avec ce qu'il fait, son prix, son domaine, l'intérêt pour tes projets et les pièges. Vérifié le 1er décembre 2026.</p>
-<div class="figs" id="figs"></div>
-</div></section>
-
-<section class="rail band" id="ordre"><div class="in">
-<h2>L'ordre d'installation, de la base au contenu</h2>
-<p class="lead">Beaucoup de vidéos montrent le même type d'outil sous des noms différents. Voici la suite logique : on sécurise, on pose le socle, puis on branche les outils métier. Une case en pointillés signifie « choisis l'un ou l'autre ».</p>
+<header class="band hero"><div class="in">
+<h1>Tes outils IA, expliqués simplement</h1>
+<p class="lead">Tout ce qu'il y avait dans tes 29 vidéos, rangé dans l'ordre où il faut l'installer. Pour chaque outil : ce que ça fait, si c'est gratuit, et comment l'avoir, étape par étape.</p>
 <div class="route" id="route"></div>
-</div></section>
+</div></header>
 
-<div class="bar"><div class="in">
-<input id="q" type="search" placeholder="Chercher un outil, un usage…" aria-label="Chercher">
-<div class="grp" id="fp"></div>
-</div></div>
+<nav><div class="in" id="nav"></div></nav>
 
-<section class="band" id="catalogue"><div class="in">
-<h2>Le catalogue complet</h2>
-<div class="grp" id="fd" style="margin:14px 0 10px"></div>
-<p class="count" id="count"></p>
-<div class="grid" id="grid"></div>
-</div></section>
-
-<section class="band rail" id="astuces"><div class="in">
-<h2>Les conseils et astuces à retenir</h2>
-<p class="lead">Ce que les vidéos enseignent en plus des outils. Plusieurs se répondent : la 1re explique comment tous ces créateurs t'ont envoyé leurs liens.</p>
-<ul class="tips" id="tips"></ul>
-<div class="two" style="margin-top:28px">
-<div><h3>20 signes qu'un site a été fait par l'IA</h3>
-<p class="lead" style="margin-bottom:0">Capture @nelsonlouiis. À utiliser comme anti-checklist sur tes sites KLIK avant livraison, avec Unslop.</p>
-<ol class="cols"><li>Des flèches partout</li><li>Des petits points</li><li>Des surtitres</li><li>Des fonds crème</li><li>Un mot en italique</li><li>Des étincelles</li><li>Tout en cartes</li><li>Le mot « simple »</li><li>Sections numérotées</li><li>Le rond vert « en ligne »</li><li>Le halo flou</li><li>Police Instrument Serif</li><li>Bordures à gauche</li><li>Trois blocs</li><li>Des pastilles</li><li>Le mot « vrai »</li><li>Chiffres inventés</li><li>Phrases de deux mots</li><li>Apparition au scroll</li><li>L'effet pixel</li></ol></div>
-<div><h3>Les chiffres à prendre avec des pincettes</h3>
-<ul class="cols" style="columns:1">
-<li><b>72 vidéos UGC à 1 centime</b> avec Claude Fable 5 (v10) : aucune méthode montrée, coût non vérifiable.</li>
-<li><b>1,4 M de vues en une nuit</b> (v28) et <b>52 000 commentaires</b> (v27) : sketches animés, pas des résultats prouvés.</li>
-<li><b>« Claude a tué le SEO »</b> (v20) : le référencement Google compte toujours, le GEO s'y ajoute.</li>
-<li><b>Milliards de tokens gratuits</b> (v12, v15) : ce sont des quotas gratuits de modèles autres que Claude, plafonnés et de qualité variable.</li>
-<li><b>« 6 mois de Claude Ultra gratuits »</b> (v04) : vrai, mais réservé aux mainteneurs open source qui remplissent des critères stricts.</li></ul></div>
+<section class="band soft" id="mots"><div class="in">
+<h2>Les mots à connaître avant de commencer</h2>
+<p class="lead">Si tu comprends ces sept mots, tu comprends tout le reste de la page.</p>
+<div class="words">
+<div class="word"><h3>Claude Code</h3><p>Claude qui travaille directement dans les dossiers de ton ordinateur : il lit tes fichiers, écrit du code et lance des commandes. Dans l'app Claude pour ordinateur, c'est l'onglet <b>Code</b>. Il faut l'abonnement Pro.</p></div>
+<div class="word"><h3>Terminal</h3><p>La fenêtre où l'on tape des commandes. Sur Mac : Cmd + Espace, tape « Terminal ». Sur Windows : ouvre « PowerShell ». Tu copies la commande, tu la colles, tu appuies sur Entrée.</p></div>
+<div class="word"><h3>Skill</h3><p>Une fiche de méthode que Claude lit quand il en a besoin, par exemple « comment faire une vidéo de lancement ». Tu l'installes une fois, Claude s'en sert tout seul.</p></div>
+<div class="word"><h3>Plugin</h3><p>Un paquet prêt à installer qui contient plusieurs skills et des commandes qui commencent par « / ». C'est la façon la plus simple d'ajouter un outil à Claude Code.</p></div>
+<div class="word"><h3>Connecteur (MCP)</h3><p>Un branchement entre Claude et une application (Instagram, WhatsApp, Higgsfield…) pour qu'il puisse agir dedans à ta place.</p></div>
+<div class="word"><h3>Repo GitHub</h3><p>Le dossier en ligne où le créateur publie son outil. « Cloner » un repo veut dire le copier sur ton ordinateur.</p></div>
+<div class="word"><h3>Clé API</h3><p>Un mot de passe qu'un service te donne pour qu'un outil l'utilise à ta place. Ne la colle jamais dans un chat ni dans une vidéo.</p></div>
 </div>
+<h3 style="margin-top:32px">Comment lire les instructions</h3>
+<p class="lead" style="margin-top:6px">Chaque étape d'installation porte une étiquette qui te dit où la faire.</p>
+<div class="legend"><span class="lab l-web">Sur le site</span><span class="lab l-app">Dans l'app Claude</span><span class="lab l-term">Dans le Terminal</span><span class="lab l-cc">Dans Claude Code</span><span class="lab l-pr">Phrase à dire à Claude Code</span></div>
+<p class="lead" style="font-size:16px">Astuce : si une commande Terminal te fait peur, colle-la dans Claude Code en disant « lance ça pour moi et explique ce que tu fais ». Il te demandera la permission avant.</p>
 </div></section>
 
-<section class="band red" id="eviter"><div class="in">
-<h2>Zone rouge : ce que je te déconseille</h2>
-<ul class="tips" id="red"></ul>
+<main id="stages"></main>
+
+<section class="band soft" id="astuces"><div class="in">
+<h2>Les astuces à retenir</h2>
+<p class="lead">Ce que les vidéos enseignent en plus des outils.</p>
+<div class="tips" id="tips"></div>
+<details><summary>Les 20 signes qu'un site a été fait par l'IA (capture @nelsonlouiis)</summary><div><p>À vérifier avant de livrer un site KLIK. L'outil Unslop (étape 4) corrige la plupart.</p><ol class="cols"><li>Des flèches partout</li><li>Des petits points</li><li>Des surtitres</li><li>Des fonds crème</li><li>Un mot en italique</li><li>Des étincelles</li><li>Tout en cartes</li><li>Le mot « simple »</li><li>Sections numérotées</li><li>Le rond vert « en ligne »</li><li>Le halo flou</li><li>Police Instrument Serif</li><li>Bordures à gauche</li><li>Trois blocs</li><li>Des pastilles</li><li>Le mot « vrai »</li><li>Chiffres inventés</li><li>Phrases de deux mots</li><li>Apparition au scroll</li><li>L'effet pixel</li></ol></div></details>
 </div></section>
 
-<section class="band" id="captures"><div class="in">
-<h2>Les deux captures d'écran, décodées</h2>
-<div class="two" style="margin-top:14px">
-<div><h3>IA payantes contre gratuites (@owesley.sanja)</h3>
-<p class="lead" style="margin-bottom:6px">Liste d'idées, pas d'équivalences exactes : un outil gratuit fait rarement tout ce que fait le payant d'en face.</p>
-<div class="scroll"><table><thead><tr><th>Payant</th><th>Alternative gratuite</th><th>Domaine</th></tr></thead><tbody id="pvg"></tbody></table></div></div>
-<div><h3>Faire de Claude un monteur vidéo : 15 repos (@aiagencygirl)</h3>
-<p class="lead" style="margin-bottom:6px">Tous gratuits. Les n° 5 et 8 étaient cachés par le bouton lecture sur la capture.</p>
-<div class="scroll"><table class="stack"><thead><tr><th>N°</th><th>Repo</th><th>Rôle</th></tr></thead><tbody id="rep"></tbody></table></div></div>
-</div>
-<details><summary>Bonus : les 20 autres plugins cités dans la vidéo « 25 plugins » (v14)</summary><div><p>Higgsfield MCP, HyperFrames, Blender MCP, Playwright MCP, Karpathy Skills, Security Audit, Graphify, Lemo Opuscar, Last 30 Days, OmniRoute, Everything Claude Code, Matt Pocock Skills, REA, Claude SEO, Free LLM API, Superpowers, Remotion Skills, Craft Anything, Claude-Mem, Caveman, Agency Agents, Supabase MCP, Replica, Instagram Agent Skill. Les plus utiles pour toi sont déjà dans le catalogue ; Supabase MCP et Higgsfield MCP sont déjà branchés sur ton Claude.</p></div></details>
+<section class="band bad" id="eviter"><div class="in">
+<h2>À éviter</h2>
+<p class="lead">Ce qui était dans tes vidéos mais que je te déconseille.</p>
+<div class="tips" id="red"></div>
 </div></section>
 
-<section class="band rail" id="sources"><div class="in">
-<h2>Ce que j'ai pu lire, vidéo par vidéo</h2>
-<details open><summary>Les 13 liens reçus en message privé</summary><div class="scroll"><table class="stack"><thead><tr><th>N°</th><th>Lien</th><th>Statut</th><th>Contenu</th></tr></thead><tbody id="lk"></tbody></table></div></details>
-<details><summary>Les 29 vidéos (image et son analysés)</summary><div class="scroll"><table class="stack"><thead><tr><th>N°</th><th>Créateur</th><th>Sujet</th><th>Outils</th></tr></thead><tbody id="vid"></tbody></table></div></details>
+<section class="band soft" id="plus"><div class="in">
+<h2>Pour aller plus loin</h2>
+<details><summary>IA payantes contre gratuites (capture @owesley.sanja)</summary><div class="scroll"><table><thead><tr><th>Payant</th><th>Alternative gratuite</th><th>Sert à</th></tr></thead><tbody id="pvg"></tbody></table></div></details>
+<details><summary>Faire de Claude un monteur vidéo : les 15 repos (capture @aiagencygirl)</summary><div class="scroll"><table class="stack"><thead><tr><th>N°</th><th>Repo</th><th>Sert à</th></tr></thead><tbody id="rep"></tbody></table><p style="font-size:15px;color:var(--mut);margin-top:8px">Les n° 5 et 8 étaient cachés par le bouton lecture sur ta capture.</p></div></details>
+<details><summary>Ce que j'ai pu lire dans les 13 liens</summary><div class="scroll"><table class="stack"><thead><tr><th>N°</th><th>Lien</th><th>Lu ?</th><th>Contenu</th></tr></thead><tbody id="lk"></tbody></table></div></details>
+<details><summary>Les 29 vidéos, une par une</summary><div class="scroll"><table class="stack"><thead><tr><th>N°</th><th>Créateur</th><th>Sujet</th><th>Outils</th></tr></thead><tbody id="vid"></tbody></table></div></details>
 </div></section>
 
-<footer class="band"><div class="in">Préparé par Claude pour Zoukari, le 1er décembre 2026. Les prix et compteurs d'étoiles GitHub changent vite : vérifie la page officielle avant de payer. Rien ici n'est un avis juridique.</div></footer>
+<footer class="band"><div class="in">Préparé par Claude pour Zoukari, le 1er décembre 2026. Les prix changent vite : vérifie la page officielle avant de payer. Rien ici n'est un avis juridique.</div></footer>
 
 <script>
 {
-const D={base:"Socle Claude Code",tok:"Économie de tokens",web:"Dev et design web",sec:"Sécurité et légal",vid:"Vidéo et animation",voix:"Voix",soc:"Contenu et réseaux",biz:"Business et WhatsApp",div:"Divers"};
-const P={free:["Gratuit","t-free"],mix:["Freemium","t-mix"],paid:["Payant","t-paid"],risk:["À éviter","t-risk"],unk:["Prix inconnu","t-mix"]};
-const T=[
-{n:"Claude Code",d:"base",p:"paid",pr:"Inclus dès Claude Pro, environ 20 $/mois",w:"L'agent de Claude qui lit ton projet, code et lance des commandes sur ton ordinateur. Presque tous les skills et plugins ci-dessous en ont besoin ; le chat web seul ne suffit pas.",y:"Indispensable pour tes sites Next.js/Vercel (Afrihorn, Continental Transit, Infos Canada…).",s:"Toutes",l:"https://claude.com/download"},
-{n:"Claude for Open Source",d:"base",p:"free",pr:"Gratuit sur dossier (valeur 1 200 $)",w:"6 mois de Claude Ultra offerts aux mainteneurs open source : projet utilisé par 500+ dépôts ou 200 000+ téléchargements/mois, ou 100+ contributions acceptées chez les autres sur 12 mois. Places limitées à 10 000.",y:"Peu probable pour toi aujourd'hui : tes repos sont des sites clients, pas des librairies dont d'autres dépendent.",x:"Une piste « je maintiens un projet critique » existe, mais elle est jugée au cas par cas.",s:"v04",l:"https://claude.com/open-source-max"},
-{n:"SkillSpector (NVIDIA)",d:"sec",p:"free",pr:"Gratuit, Apache 2.0",w:"Scanne un skill ou un plugin avant de l'installer : instructions cachées, vol de clés API, code malveillant.",y:"À installer en premier : tu vas ajouter beaucoup de skills tiers trouvés sur Instagram.",x:"Un verdict « safe » réduit le risque mais ne le supprime pas.",s:"v01",l:"https://github.com/NVIDIA/SkillSpector"},
-{n:"Claude Code Setup",d:"base",p:"free",pr:"Gratuit, plugin officiel Anthropic",w:"Analyse ton projet puis recommande les hooks, skills, sous-agents et serveurs MCP utiles, et retire ce qui ne sert à rien.",y:"Lance-le sur chacun de tes repos plutôt que d'empiler 25 plugins à l'aveugle.",s:"v14",l:"https://claude.com/plugins/claude-code-setup"},
-{n:"Ponytail",d:"base",p:"free",pr:"Gratuit, MIT",w:"Fait coder Claude comme un développeur senior « paresseux » : le minimum de code utile, sans retirer validation, sécurité ni accessibilité. Le repo annonce environ 45 % de tokens en moins.",y:"Déjà disponible comme skill dans ton Claude. Sinon : <code>/plugin marketplace add DietrichGebert/ponytail</code>.",s:"v01, v06, v14, lien 13",l:"https://github.com/DietrichGebert/ponytail"},
-{n:"Napkin",d:"base",p:"free",pr:"Gratuit, MIT",w:"Tient un carnet <code>.claude/napkin.md</code> par projet avec les erreurs, corrections et bonnes pratiques, relu à chaque session pour ne pas refaire la même faute.",y:"Utile sur les projets que tu reprends souvent (Vagabox, Orbite).",s:"v06",l:"https://github.com/blader/napkin"},
-{n:"claude-mem",d:"base",p:"free",pr:"Gratuit (licence AGPL + non commercial)",w:"Mémoire entre sessions : Claude retrouve ce que vous avez fait hier sans tout réexpliquer.",y:"Complément de Napkin : Napkin retient les erreurs, claude-mem retient l'historique.",x:"Des faux repos liés à un jeton crypto « $CMEM » circulent : installe uniquement thedotmack/claude-mem.",s:"v06",l:"https://github.com/thedotmack/claude-mem"},
-{n:"Skill Creator",d:"base",p:"free",pr:"Gratuit, officiel",w:"Transforme tes meilleures conversations et méthodes en skills réutilisables.",y:"Déjà disponible ici. Idéal pour figer ta méthode KLIK (audit, devis, site vitrine) en un skill.",s:"v06",l:"https://github.com/anthropics/skills"},
-{n:"ECC – Everything Claude Code",d:"base",p:"free",pr:"Gratuit, MIT",w:"Pack géant : environ 67 agents et 281 skills selon la version (planifier, coder, sécuriser, tester). <code>/plugin install ecc@ecc</code>.",y:"Alternative « tout-en-un » au socle ci-dessus. Prends l'un ou l'autre, pas les deux.",x:"Lourd et intrusif (hooks globaux). Les vidéos annoncent 72 agents et 328 skills, les chiffres varient. Des miroirs piégés existent : uniquement affaan-m/ECC.",s:"v16",l:"https://github.com/affaan-m/ECC"},
-{n:"Elephant-Goldfish Model (Google)",d:"web",p:"free",pr:"Gratuit, Apache 2.0",w:"Un agent rédige la spécification avec tout le contexte, puis des relecteurs sans mémoire la critiquent avant d'écrire du code.",y:"Avant les gros chantiers : Vagabox Services, l'app terrain AXEN, l'expansion Shakpot.",s:"v14",l:"https://github.com/google/elephant-goldfish-model"},
-{n:"Unslop",d:"web",p:"free",pr:"Gratuit, CC BY 4.0",w:"Repère les signes d'une interface « faite par IA » (dégradés violets, lueurs, emojis) et refait le design proprement, écran par écran.",y:"Pour que les sites KLIK et Y IT Solutions ne ressemblent pas à tous les autres. Va avec la liste des 20 signes.",s:"v14, lien 13",l:"https://github.com/heydamir/unslop"},
-{n:"Awesome DESIGN.md",d:"web",p:"free",pr:"Gratuit, MIT",w:"Des dizaines de fichiers DESIGN.md (Apple, Notion, Stripe…) à poser dans un projet pour que Claude suive un style précis.",y:"Point de départ rapide pour un client qui veut « un style à la Apple ».",x:"S'inspirer, pas copier la charte d'une autre marque.",s:"v06",l:"https://github.com/VoltAgent/awesome-design-md"},
-{n:"Strix",d:"sec",p:"mix",pr:"Gratuit, mais tu paies le modèle IA utilisé",w:"Des agents « hackers » attaquent ton application, prouvent chaque faille trouvée et expliquent comment la corriger.",y:"Vagabox (paiements, données clients) et tout site avec formulaires ou comptes.",x:"Uniquement sur tes propres apps ou avec autorisation écrite du client.",s:"v07",l:"https://github.com/usestrix/strix"},
-{n:"Checklist légale « vibe coder sans amende »",d:"sec",p:"free",pr:"Gratuit (guide + prompt)",w:"Prompt qui fait vérifier par Claude : mentions légales, RGPD, bandeau cookies, CGV, médiateur de la consommation, accessibilité, llms.txt.",y:"vagabox.fr vise la France : concerné. Le médiateur est obligatoire si tu vends à des particuliers.",x:"Pas un avis juridique ; le guide le dit lui-même.",s:"v24, lien 8",l:"https://guides.0xloucash.xyz/"},
-{n:"FreeLLMAPI",d:"tok",p:"free",pr:"Gratuit, MIT (clés gratuites à créer)",w:"Regroupe les offres gratuites d'environ 34 fournisseurs (Gemini, Groq, Kimi, Qwen…) derrière une seule adresse que Claude Code prend pour Claude. Le repo annonce 7,4 milliards de tokens/mois.",y:"Pour les tâches répétitives quand ton quota Claude est vide.",x:"Ce n'est plus Claude qui répond : quotas, coupures, qualité variable. Usage perso.",s:"v01, v12",l:"https://github.com/tashfeenahmed/freellmapi",o:1},
-{n:"OmniRoute",d:"tok",p:"free",pr:"Gratuit, MIT",w:"Passerelle vers environ 290 à 350 fournisseurs dont 90+ gratuits ; bascule automatiquement quand ta limite Claude tombe et compresse les prompts.",y:"Même rôle que FreeLLMAPI : choisis l'un des deux.",x:"Des chercheurs ont signalé des failles de sécurité : garde-le sur ta machine, jamais exposé en ligne.",s:"v15",l:"https://github.com/diegosouzapw/OmniRoute",o:1},
-{n:"claude-code-local",d:"tok",p:"free",pr:"Gratuit, MIT",w:"Fait tourner Claude Code sur un modèle open (Gemma, Llama, DeepSeek) en local, sans internet.",y:"Seulement si tu as un Mac Apple Silicon avec beaucoup de mémoire (32 Go minimum en pratique).",x:"Mac uniquement, et ce n'est pas Claude derrière.",s:"v03",l:"https://github.com/nicedreamzapp/claude-code-local",o:1},
-{n:"Freebuff",d:"tok",p:"free",pr:"Gratuit, financé par la pub",w:"Agent de code dans le terminal (DeepSeek, GLM…) : <code>npm i -g freebuff</code>.",y:"Plan B gratuit hors Claude.",x:"Hors US, Canada, UK et UE, c'est le mode limité : DeepSeek V4 Flash et MiMo, 5 sessions d'1 h par jour. C'est probablement ton cas depuis Djibouti.",s:"v08",l:"https://www.freebuff.com",o:1},
-{n:"rea-video",d:"vid",p:"free",pr:"Gratuit, Apache 2.0",w:"Décortique une vidéo plan par plan : filmé, IA, 3D ou code, sous-titres, coupes, sons. Produit ensuite les prompts pour en refaire une à ta façon.",y:"Analyser les pubs qui marchent avant de faire celles de Shakpot ou de tes clients.",x:"Fichier .mp4 local seulement ; ffmpeg et Python 3.10+. Refaire, pas recopier.",s:"v09, lien 9",l:"https://github.com/JuneYaooo/rea-video"},
-{n:"brag",d:"vid",p:"free",pr:"Gratuit, MIT",w:"Vidéo de lancement d'environ 20 s d'un site ou d'une app, en une commande, avec ses vrais écrans.",y:"Vidéo promo pour Vagabox, ADORÉA ou Battleground Space.",x:"Consomme une bonne part de ton abonnement Claude ; Node 22+ et FFmpeg requis.",s:"v22, lien 10",l:"https://github.com/latent-spaces/brag"},
-{n:"Lemo Opuscar",d:"vid",p:"free",pr:"Gratuit, code MIT",w:"Bibliothèque de styles de films (anime 80s, tableau blanc, infographie isométrique…) que Claude fabrique en code, sans modèle vidéo.",y:"Vidéos explicatives pour Vagabox et les contenus KLIK.",s:"v01",l:"https://github.com/lemomo-ai/lemo-opuscar"},
-{n:"HyperFrames",d:"vid",p:"free",pr:"Gratuit, Apache 2.0 (HeyGen)",w:"Moteur d'animation en HTML piloté par l'agent ; brag s'en sert.",y:"Habillage graphique de tes vidéos.",s:"Capture 2, v14",l:"https://github.com/heygen-com/hyperframes"},
-{n:"Higgsfield (MCP)",d:"vid",p:"paid",pr:"À crédits, dès environ 15 $/mois",w:"Plateforme qui regroupe des modèles vidéo et image (Kling, Seedance, MAGI-2…) et se branche dans Claude via MCP.",y:"Déjà connecté à ton Claude : tu peux générer et monter depuis la conversation.",x:"La vidéo v05 compare MAGI-2 à Seedance 2.5 (environ 10 fois moins cher annoncé) ; vérifie le prix par seconde avant chaque lot.",s:"v05, v28, lien 11",l:"https://higgsfield.ai"},
-{n:"MiniMax H3",d:"vid",p:"free",pr:"Gratuit (open-weight)",w:"Génère en une fois la vidéo, la voix, le lip-sync et la musique. Testable en ligne via deux espaces Hugging Face.",y:"Alternative gratuite pour tester des pubs sans brûler de crédits.",x:"Local = grosse carte graphique. La licence exclut l'installation locale en France, UE, UK, Corée et US. Les entreprises à plus de 20 M$ de CA ont besoin d'une autorisation.",s:"v26, lien 7",l:"https://huggingface.co/MiniMaxAI/MiniMax-H3"},
-{n:"Wan2GP",d:"vid",p:"free",pr:"Gratuit",w:"Interface de génération vidéo pour cartes graphiques modestes (Wan, Hunyuan, LTX…), dès 6 Go de VRAM. Installation en un clic via Pinokio.",y:"Seulement si tu as un PC avec carte NVIDIA.",x:"« Illimité » veut dire : limité par ta machine et lent sur petite carte.",s:"v29",l:"https://github.com/deepbeepmeep/Wan2GP"},
-{n:"VoiceStudio",d:"voix",p:"free",pr:"Gratuit, AGPL (Pro optionnel 99 $/an)",w:"Clone open source d'ElevenLabs en local : clonage de voix avec 3 à 10 s d'audio, doublage, livres audio, une vingtaine de moteurs.",y:"Voix off de tes vidéos sans abonnement.",x:"Le moteur par défaut interdit l'usage commercial : pour un client, prends VoxCPM2 ou CosyVoice 3. Ne clone qu'avec l'accord de la personne. Mac Apple Silicon ou GPU de 6 Go.",s:"v13, lien 4",l:"https://github.com/debpalash/VoiceStudio"},
-{n:"ElevenLabs",d:"voix",p:"mix",pr:"Gratuit limité, Starter 6 $/mois",w:"La référence des voix off IA : la version gratuite ne permet ni clonage ni usage commercial.",y:"Si VoiceStudio ne tourne pas sur ta machine.",s:"Capture 1, liens 4 et 10",l:"https://elevenlabs.io/pricing"},
-{n:"Content Skills (Content Factory)",d:"soc",p:"free",pr:"Gratuit, open source",w:"Plus de 50 skills qui jouent une agence : stratège, rédacteur de hooks, scénariste, monteur, gestionnaire de commentaires. On lance <code>/content-factory</code>.",y:"Produire les reels de Shakpot et Vagabox, ou un service contenu pour les clients KLIK.",s:"v23, lien 3",l:"https://github.com/Ootto-AI/claude-content-skills"},
-{n:"PlugKit",d:"soc",p:"paid",pr:"Essai 7 jours, puis abonnement (prix non affiché)",w:"Branche Instagram, TikTok, YouTube… à Claude : publie, programme et envoie un lien en DM à qui commente un mot-clé.",y:"Le dernier maillon de la chaîne contenu.",x:"C'est le produit vendu derrière le guide gratuit. Prends PlugKit ou ManyChat, pas les deux.",s:"v23, lien 3",l:"https://www.plugkit.co/fr/",o:1},
-{n:"ManyChat",d:"soc",p:"mix",pr:"Gratuit 25 contacts, Pro dès 29 $/mois",w:"L'automate « commente un mot, reçois le lien en DM » utilisé par presque toutes ces vidéos.",y:"Pour KLIK et Vagabox : chaque reel devient une source de contacts.",s:"v17, lien 1",l:"https://manychat.com/pricing",o:1},
-{n:"Agent Reach",d:"soc",p:"free",pr:"Gratuit, MIT",w:"Donne des « yeux » à Claude sur YouTube, Reddit, GitHub, LinkedIn, X et Instagram, en lecture seule.",y:"Veille concurrentielle Shakpot et recherche d'emploi au Canada (LinkedIn).",x:"Il copie la session de ton Chrome : utilise un compte secondaire, les plateformes peuvent restreindre ton compte. Des projets crypto usurpent son nom.",s:"v01, v14, lien 13",l:"https://github.com/Panniantong/Agent-Reach"},
-{n:"Howseen (GEO)",d:"soc",p:"paid",pr:"Prix non publié",w:"Connecteur Claude de 44 outils : vérifie si ChatGPT, Gemini et Perplexity recommandent ta marque, où sont cités tes concurrents, audite robots.txt, sitemap et llms.txt, et rédige des articles.",y:"Un service GEO à vendre via KLIK, et la visibilité de Vagabox.",s:"v20",l:"https://howseen.ai"},
-{n:"founder-skill",d:"biz",p:"free",pr:"Gratuit, MIT",w:"11 skills : conseil d'administration (Hormozi, Thiel, Jobs), concurrents, directeur financier qui calcule ta vraie marge, panel de 100 acheteurs simulés qui disent oui ou non.",y:"Tester l'expansion Shakpot ou Vagabox Services avant d'investir.",x:"Des acheteurs simulés ne remplacent pas de vrais clients : le taux de « oui » est un plafond.",s:"v11",l:"https://github.com/Jakeschincariol/founder-skill"},
-{n:"Kapso (WhatsApp)",d:"biz",p:"mix",pr:"Gratuit : numéro test + 2 000 messages/mois",w:"Skills et MCP pour brancher la vraie API WhatsApp de Meta à Claude : envoyer, automatiser, répondre aux appels, lire les logs.",y:"Suivi de colis Vagabox, commandes Shakpot, envois de l'app mariage.",x:"Version alpha, change vite.",s:"v21, lien 5",l:"https://kapso.com/whatsapp-claude-code"},
-{n:"God's Eye View",d:"div",p:"free",pr:"Gratuit, MIT (clés optionnelles payantes)",w:"Globe 3D dans le navigateur : avions, navires, satellites, séismes et caméras publiques en direct.",y:"Gadget, ou démo d'inspiration pour un écran de supervision AXEN.",x:"Node 24 requis. Données parfois en retard.",s:"lien 6",l:"https://github.com/bilawalsidhu/gods-eye-view"},
-{n:"Monteur à 16 agents (v02)",d:"vid",p:"unk",pr:"Inconnu",w:"Montre 16 agents qui posent sous-titres, motion et bruitages sur une timeline. Le nom à l'écran ressemble à « EditBrief », mais je n'ai pas pu le confirmer.",y:"Attends le tuto (mot-clé EDIT) avant de juger.",s:"v02",l:"https://www.instagram.com/bradley.pep/"},
-{n:"NotebookLM et MVT",d:"div",p:"free",pr:"Gratuits",w:"Cités dans la vidéo YouTube « 31 cas d'usage de Claude » : NotebookLM résume et met en podcast tes documents ; MVT (Amnesty) détecte les logiciels espions sur un téléphone.",y:"MVT est un vrai plus pour ton métier chez AXEN.",s:"lien 2",l:"https://github.com/mvt-project/mvt"}
-];
-const ROUTE=[
-["Prérequis","Avant tout",[["Claude Pro + Claude Code","indispensable"],["Node 22+, Git, FFmpeg, Python 3.10+","outils système"]]],
-["Sécurité","Scanner avant d'installer",[["SkillSpector","chaque nouveau skill"],["Repos officiels uniquement","pas de miroir ni de .exe"]]],
-["Socle","Claude plus économe",[["Claude Code Setup","audite le projet"],["Ponytail","moins de code"],["Napkin + claude-mem","mémoire"],["ou ECC tout-en-un","pas en plus",1]]],
-["Budget","Optionnel, choisir un",[["FreeLLMAPI","ou",1],["OmniRoute","ou",1],["claude-code-local","Mac seulement",1]]],
-["Sites clients","Du plan au légal",[["DESIGN.md + Elephant-Goldfish","plan"],["Unslop","finition"],["Strix + checklist légale","avant livraison"],["Howseen","visibilité IA"]]],
-["Contenu","De la veille au DM",[["Agent Reach + rea-video","analyser"],["Content Factory","écrire"],["Higgsfield, MiniMax, Lemo, brag","produire"],["VoiceStudio","voix"],["ManyChat ou PlugKit","publier + DM",1]]]
+const LB={web:["Sur le site","l-web"],app:["Dans l'app Claude","l-app"],term:["Dans le Terminal","l-term"],cc:["Dans Claude Code","l-cc"],pr:["Phrase à dire à Claude Code","l-pr"]};
+const PR={free:["Gratuit","p-free"],mix:["Gratuit limité","p-mix"],paid:["Payant","p-paid"]};
+const ST=[
+{id:"etape-0",t:"Avant tout",s:"Le minimum pour que tout le reste marche.",tile:"Claude Code + outils de base",tools:[
+{n:"Claude Code",p:"paid",c:"Inclus dans Claude Pro, environ 20 $ par mois",w:"C'est le moteur de presque tout ce qui suit. Sans lui, les skills et plugins des vidéos ne s'installent pas.",y:"Tes sites (Afrihorn, Continental Transit, Infos Canada…) se modifient directement depuis là.",h:[["web","Prends l'abonnement <b>Claude Pro</b> (ou plus) sur claude.ai."],["web","Télécharge l'app Claude pour ordinateur sur <a href=\"https://claude.com/download\">claude.com/download</a>."],["app","Ouvre l'onglet <b>Code</b> et choisis le dossier de ton projet. Tu es dans Claude Code."]],l:"https://claude.com/download"},
+{n:"Les outils de base de l'ordinateur",p:"free",c:"Gratuit",w:"Node.js, Git, FFmpeg et Python. Beaucoup d'outils en ont besoin pour tourner (vidéo, sites, scripts).",y:"Une seule fois, au début. Ensuite tu n'y penses plus.",h:[["pr","Vérifie si Node.js 22 ou plus, Git, FFmpeg et Python 3.10 ou plus sont installés sur mon ordinateur. Installe ce qui manque en me demandant avant chaque installation."]],x:"Sur Mac, Claude passera sans doute par Homebrew (brew.sh). Accepte, c'est l'outil standard."}
+]},
+{id:"etape-1",t:"Se protéger",s:"Avant d'installer quoi que ce soit trouvé sur Instagram, on vérifie que ce n'est pas piégé.",tile:"Scanner les skills",tools:[
+{n:"SkillSpector",p:"free",c:"Gratuit, par NVIDIA",w:"Il lit un skill ou un plugin et te dit s'il cache quelque chose de dangereux : vol de mots de passe, instructions cachées, code malveillant.",y:"Tu vas installer beaucoup d'outils inconnus. Celui-ci passe en premier.",h:[["pr","Installe SkillSpector depuis https://github.com/NVIDIA/SkillSpector en suivant son README."],["term","Avant chaque nouvel outil, scanne son dossier :",["skillspector scan ./dossier-du-skill"]]],x:"« Safe » veut dire « rien de suspect trouvé », pas « garanti sans risque ». Installe toujours depuis le compte officiel du créateur, jamais depuis une copie.",l:"https://github.com/NVIDIA/SkillSpector"}
+]},
+{id:"etape-2",t:"Rendre Claude plus malin",s:"Quatre petits ajouts qui font coder Claude mieux, avec moins de tokens, et qui lui donnent de la mémoire.",tile:"Le socle",tools:[
+{n:"Claude Code Setup",p:"free",c:"Gratuit, officiel Anthropic",w:"Il regarde ton projet et te dit quels outils ajouter, et lesquels enlever. Comme un conseiller.",y:"Lance-le une fois sur chaque site au lieu d'installer 25 plugins au hasard.",h:[["cc","Tape <b>/plugin</b>, ouvre la boutique officielle, cherche « Claude Code Setup » et installe-le."],["pr","Recommande-moi les automatisations utiles pour ce projet."]],l:"https://claude.com/plugins/claude-code-setup"},
+{n:"Ponytail",p:"free",c:"Gratuit",w:"Fait coder Claude comme un développeur expérimenté qui écrit le strict nécessaire. Le créateur annonce environ 45 % de tokens en moins, sans perte de qualité.",y:"Déjà disponible dans ton Claude ici. Pour Claude Code sur ton ordinateur :",h:[["cc","Colle ces deux lignes, l'une après l'autre :",["/plugin marketplace add DietrichGebert/ponytail","/plugin install ponytail@ponytail"]]],l:"https://github.com/DietrichGebert/ponytail"},
+{n:"Napkin",p:"free",c:"Gratuit",w:"Un carnet où Claude note ses erreurs et tes corrections, projet par projet. Il le relit à chaque fois et ne refait pas la même faute.",y:"Parfait pour Vagabox et Orbite, que tu reprends souvent.",h:[["term","Colle cette ligne :",["git clone https://github.com/blader/napkin.git ~/.claude/skills/napkin"]],["app","Redémarre Claude Code. C'est actif tout seul."]],l:"https://github.com/blader/napkin"},
+{n:"claude-mem",p:"free",c:"Gratuit",w:"La mémoire de Claude entre deux sessions. Demain, il sait ce que vous avez fait aujourd'hui sans que tu réexpliques.",y:"Napkin retient les erreurs, claude-mem retient l'historique. Les deux vont ensemble.",h:[["cc","Colle ces deux lignes :",["/plugin marketplace add thedotmack/claude-mem","/plugin install claude-mem"]],["app","Redémarre Claude Code."]],x:"De faux repos liés à une crypto « $CMEM » circulent. Uniquement thedotmack/claude-mem.",l:"https://github.com/thedotmack/claude-mem"},
+{n:"Skill Creator",p:"free",c:"Gratuit, officiel Anthropic",w:"Transforme une méthode qui marche en skill réutilisable. Tu n'as plus à la réexpliquer.",y:"Idéal pour figer ta méthode KLIK : audit, devis, site vitrine.",h:[["cc","Tape <b>/plugin</b> et cherche « skill-creator » dans la boutique officielle."],["pr","Transforme ce qu'on vient de faire en skill réutilisable."]],l:"https://github.com/anthropics/skills"}
+]},
+{id:"etape-3",t:"Payer moins (optionnel)",s:"Quand ton quota Claude est épuisé, ces outils font passer Claude Code sur des modèles gratuits. Attention : ce n'est plus Claude qui répond, la qualité baisse. N'en prends qu'un.",tile:"Modèles gratuits",or:"Choisis un seul de ces outils.",tools:[
+{n:"FreeLLMAPI",p:"free",c:"Gratuit, il faut créer des comptes gratuits chez Groq, Google AI Studio, OpenRouter…",w:"Regroupe les offres gratuites d'une trentaine de fournisseurs d'IA sous une seule adresse que Claude Code prend pour Claude.",y:"Pour les tâches longues et répétitives quand ton quota est vide.",h:[["term","Télécharge l'outil :",["git clone https://github.com/tashfeenahmed/freellmapi.git","cd freellmapi"]],["web","Suis le README pour lancer le tableau de bord et y coller tes clés gratuites."],["term","Branche Claude Code dessus :",["npx freellmapi setup-claude"]]],x:"Modèles gratuits = limites de quota, coupures et qualité variable. Garde l'outil sur ton ordinateur, jamais en ligne.",l:"https://github.com/tashfeenahmed/freellmapi"},
+{n:"OmniRoute",p:"free",c:"Gratuit",w:"Même idée, avec plus de 290 fournisseurs. Il bascule tout seul sur un autre modèle quand ta limite Claude tombe, et compresse tes demandes.",y:"Alternative à FreeLLMAPI.",h:[["term","Installe-le puis lance-le :",["npm i -g omniroute","omniroute"]],["web","Ouvre <b>http://localhost:20128</b> et ajoute des fournisseurs gratuits."],["pr","Configure Claude Code pour passer par OmniRoute sur http://localhost:20128 en suivant le fichier docs/CLI-TOOLS.md du repo diegosouzapw/OmniRoute."]],x:"Des chercheurs en sécurité y ont trouvé des failles. Ne l'expose jamais sur internet.",l:"https://github.com/diegosouzapw/OmniRoute"},
+{n:"claude-code-local",p:"free",c:"Gratuit",w:"Fait tourner Claude Code sur un modèle installé dans ton ordinateur, sans internet.",y:"Seulement si tu as un Mac récent (puce M1 ou plus) avec beaucoup de mémoire, 32 Go minimum en pratique.",h:[["term","Colle ces trois lignes :",["git clone https://github.com/nicedreamzapp/claude-code-local","cd claude-code-local","bash setup.sh"]]],x:"Mac uniquement. L'astuce de la vidéo : modèle local pour les tâches répétitives, Opus pour réfléchir.",l:"https://github.com/nicedreamzapp/claude-code-local"},
+{n:"Freebuff",p:"free",c:"Gratuit, financé par de la publicité",w:"Un autre agent de code, indépendant de Claude, qui utilise des modèles gratuits (DeepSeek, GLM).",y:"Ton plan B si tu n'as plus de quota.",h:[["term","Installe-le, va dans ton projet, lance-le :",["npm i -g freebuff","cd ton-projet","freebuff"]]],x:"Depuis Djibouti tu seras probablement en mode limité : 2 modèles et 5 sessions d'une heure par jour.",l:"https://www.freebuff.com"}
+]},
+{id:"etape-4",t:"Faire de beaux sites, sûrs et légaux",s:"Pour tes sites et ceux de tes clients KLIK : partir d'un style, valider le plan, enlever l'effet « fait par IA », vérifier la sécurité et la loi.",tile:"Sites clients",tools:[
+{n:"Awesome DESIGN.md",p:"free",c:"Gratuit",w:"Des fiches de style de grands sites (Apple, Notion, Stripe…). Tu en poses une dans ton projet et Claude suit ce style.",y:"Quand un client te dit « je veux un site style Apple ».",h:[["web","Choisis un style sur <a href=\"https://getdesign.md\">getdesign.md</a>."],["term","Dans le dossier du site (remplace « stripe » par le style choisi) :",["curl -O https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/stripe/DESIGN.md"]],["pr","Refais la page d'accueil en suivant DESIGN.md."]],x:"S'inspirer, pas copier la marque d'un autre.",l:"https://github.com/VoltAgent/awesome-design-md"},
+{n:"Elephant-Goldfish (Google)",p:"free",c:"Gratuit",w:"Avant de coder, une IA écrit le plan détaillé, puis d'autres IA « sans mémoire » le relisent et trouvent les trous.",y:"Pour les gros projets : Vagabox Services, l'app AXEN, l'expansion Shakpot.",h:[["term","Installe-le :",["claude plugin marketplace add google/elephant-goldfish-model","claude plugin install egm@egm"]],["cc","Fais relire ton plan :",["/egm:egm-review docs/mon-plan.md"]]],l:"https://github.com/google/elephant-goldfish-model"},
+{n:"Unslop",p:"free",c:"Gratuit",w:"Repère ce qui fait « site fait par IA » (dégradés violets, lueurs, emojis…) et refait le design proprement.",y:"Pour que les sites KLIK ne ressemblent pas à tous les autres.",h:[["term","Installe-le :",["claude plugin install unslop --marketplace heydamir/unslop"]],["pr","Utilise unslop sur la page d'accueil de ce site."]],l:"https://github.com/heydamir/unslop"},
+{n:"Strix",p:"mix",c:"Gratuit, mais il utilise une IA payante (clé API OpenAI ou autre)",w:"Des « hackers gentils » attaquent ton site pour trouver les failles avant les vrais pirates, et t'expliquent comment les réparer.",y:"Vagabox (paiements, données clients) et tout site avec comptes ou formulaires.",h:[["term","Installe-le :",["curl -sSL https://strix.ai/install | bash"]],["term","Donne-lui une IA (remplace par ta clé) puis lance le test :",["export STRIX_LLM=\"openai/gpt-5.4\"","export LLM_API_KEY=\"ta-cle-api\"","strix --target https://ton-site.com"]]],x:"Seulement sur tes propres sites, ou avec l'accord écrit du client.",l:"https://github.com/usestrix/strix"},
+{n:"Le prompt anti-amende",p:"free",c:"Gratuit",w:"Un texte à coller dans Claude Code qui vérifie et ajoute ce que la loi demande : mentions légales, RGPD, cookies, conditions de vente, accessibilité.",y:"vagabox.fr vise la France : il est concerné. Si tu vends à des particuliers, il faut aussi un médiateur de la consommation.",h:[["web","Ouvre le guide et copie son prompt : <a href=\"https://guides.0xloucash.xyz/Création+de+Contenu/Guides+DM/Legal+-+la+checklist+pour+vibe+coder+sans+amende\">checklist légale</a>."],["app","Ouvre Claude Code dans le dossier du site et colle le prompt."]],x:"Ce n'est pas un avis d'avocat ; le guide le dit lui-même.",l:"https://guides.0xloucash.xyz/Création+de+Contenu/Guides+DM/Legal+-+la+checklist+pour+vibe+coder+sans+amende"},
+{n:"Howseen",p:"paid",c:"Payant, prix non affiché",w:"Te dit si ChatGPT, Gemini et Perplexity recommandent ta marque, où sont cités tes concurrents, et écrit des articles pour être cité.",y:"Un service à vendre via KLIK, et la visibilité de Vagabox.",h:[["web","Crée un compte sur <a href=\"https://howseen.ai\">howseen.ai</a> et récupère l'adresse de son connecteur."],["app","Paramètres → Connecteurs → Ajouter un connecteur personnalisé → colle l'adresse."]],l:"https://howseen.ai"}
+]},
+{id:"etape-5",t:"La machine à contenu",s:"De l'idée au reel publié : observer ce qui marche, écrire, produire l'image et la voix, puis publier avec réponse automatique en message privé.",tile:"Reels et vidéos",tools:[
+{n:"Agent Reach",p:"free",c:"Gratuit",w:"Donne des « yeux » à Claude sur YouTube, Reddit, LinkedIn, X et Instagram. Il lit, il ne publie rien.",y:"Espionner ce qui marche chez les concurrents de Shakpot, chercher des offres d'emploi au Canada sur LinkedIn.",h:[["pr","Installe Agent Reach en suivant le fichier install.md de https://github.com/Panniantong/Agent-Reach."],["pr","Cherche sur YouTube et Reddit ce que les gens disent des tacos français."]],x:"Il utilise ta connexion Chrome : prends un compte secondaire, les plateformes peuvent bloquer un compte automatisé.",l:"https://github.com/Panniantong/Agent-Reach"},
+{n:"rea-video",p:"free",c:"Gratuit",w:"Tu lui donnes une vidéo, il la découpe plan par plan : filmé, IA ou animé, sous-titres, sons. Puis il écrit les consignes pour en refaire une à ta façon.",y:"Analyser une pub virale avant de faire celle de Shakpot.",h:[["term","Installe-le :",["claude plugin marketplace add JuneYaooo/rea-video","claude plugin install rea-video@rea-video"]],["pr","Analyse la vidéo ~/Downloads/pub.mp4 plan par plan et propose comment la refaire pour Shakpot."]],x:"Il faut le fichier .mp4 sur ton ordinateur, pas un lien Instagram. Refaire, pas recopier.",l:"https://github.com/JuneYaooo/rea-video"},
+{n:"Content Factory",p:"free",c:"Gratuit",w:"Plus de 50 skills qui jouent une agence : stratège, rédacteur d'accroches, scénariste, monteur, gestionnaire de commentaires.",y:"Écrire les reels de Shakpot et Vagabox, ou vendre ce service via KLIK.",h:[["pr","Installe les skills de https://github.com/Ootto-AI/claude-content-skills en suivant le README."],["cc","Lance l'agence avec ta niche, ton compte et un reel qui marche :",["/content-factory"]]],l:"https://github.com/Ootto-AI/claude-content-skills"},
+{n:"Higgsfield",p:"paid",c:"À crédits, à partir d'environ 15 $ par mois",w:"Plusieurs générateurs de vidéo et d'image (Kling, Seedance, MAGI-2…) dans un seul compte, pilotable depuis Claude.",y:"Déjà branché sur ton Claude. Tu peux lui demander une vidéo directement.",h:[["web","Compte sur <a href=\"https://higgsfield.ai\">higgsfield.ai</a> (déjà fait si le connecteur marche)."],["pr","Génère une vidéo de 8 secondes pour Shakpot et montre-moi le prix avant de lancer."]],x:"Compare toujours le prix par seconde : il varie beaucoup selon le modèle.",l:"https://higgsfield.ai"},
+{n:"MiniMax H3",p:"free",c:"Gratuit",w:"Génère en une fois la vidéo, la voix synchronisée avec les lèvres et la musique.",y:"Tester des idées de pub sans dépenser de crédits.",h:[["web","Ouvre la version en ligne : <a href=\"https://huggingface.co/spaces/multimodalart/minimax-h3\">MiniMax H3 sur Hugging Face</a>."],["web","Écris ta scène (ou ajoute une image) et lance la génération."]],x:"L'installer sur ton ordinateur demande une grosse carte graphique, et la licence l'interdit en France, UE, UK, Corée et US.",l:"https://huggingface.co/spaces/multimodalart/minimax-h3"},
+{n:"Wan2GP",p:"free",c:"Gratuit",w:"Génération de vidéo sur ton propre ordinateur, pensée pour les petites cartes graphiques.",y:"Seulement si tu as un PC avec carte NVIDIA (6 Go minimum).",h:[["web","Installe Pinokio depuis <a href=\"https://pinokio.co\">pinokio.co</a>."],["web","Dans Pinokio, cherche « wan2gp », clique Install puis Start."]],l:"https://github.com/deepbeepmeep/Wan2GP"},
+{n:"Lemo Opuscar",p:"free",c:"Gratuit",w:"Des dizaines de styles de petits films (dessin animé, tableau blanc, infographie 3D…) que Claude fabrique en code, sans générateur vidéo.",y:"Des vidéos qui expliquent Vagabox ou les services KLIK.",h:[["term","Installe-le :",["claude plugin marketplace add lemomo-ai/lemo-opuscar","claude plugin install lemo-opuscar@lemolab"]],["pr","Fais un film de 20 secondes style tableau blanc qui explique Vagabox."]],l:"https://github.com/lemomo-ai/lemo-opuscar"},
+{n:"HyperFrames",p:"free",c:"Gratuit, par HeyGen",w:"Claude écrit l'animation comme une page web, l'outil la transforme en vidéo MP4.",y:"Sous-titres animés, graphiques et habillage de tes vidéos.",h:[["term","Installe-le :",["npx skills add heygen-com/hyperframes --full-depth --yes"]],["cc","Puis demande :",["/hyperframes fais une vidéo de 30 s qui présente Shakpot"]]],l:"https://github.com/heygen-com/hyperframes"},
+{n:"brag",p:"free",c:"Gratuit, mais consomme beaucoup de ton abonnement Claude",w:"Une vidéo de lancement d'environ 20 secondes de ton site, faite avec ses vrais écrans, en une commande.",y:"Une vidéo promo pour Vagabox, ADORÉA ou Battleground Space.",h:[["term","Télécharge-le et installe les deux skills :",["git clone https://github.com/latent-spaces/brag.git","cp -r brag/.claude/skills/brag brag/.claude/skills/brag-slim ~/.claude/skills/"]],["pr","Fais la vidéo de lancement de ce projet avec brag."]],x:"Demande Node 22+ et FFmpeg (étape 0).",l:"https://github.com/latent-spaces/brag"},
+{n:"VoiceStudio",p:"free",c:"Gratuit (version Pro facultative à 99 $ par an)",w:"Un ElevenLabs gratuit sur ton ordinateur : clone ta voix avec 3 à 10 secondes d'audio, double tes vidéos, lit des textes.",y:"La voix off de tes vidéos sans abonnement.",h:[["web","Télécharge la dernière version (Mac ou Windows) sur <a href=\"https://github.com/debpalash/VoiceStudio/releases/latest\">la page des versions</a>."],["web","Au premier lancement, accepte la licence du modèle dans « Model Catalogue »."],["web","Enregistre 3 à 10 secondes de ta voix, au calme."]],x:"Le modèle par défaut est interdit en usage commercial : pour un client, choisis VoxCPM2 ou CosyVoice 3. Ne clone jamais la voix de quelqu'un sans son accord.",l:"https://github.com/debpalash/VoiceStudio"},
+{n:"ElevenLabs",p:"mix",c:"Gratuit limité, puis 6 $ par mois",w:"La référence des voix IA. La version gratuite ne permet ni de cloner ta voix ni l'usage commercial.",y:"Si VoiceStudio ne tourne pas sur ton ordinateur.",h:[["web","Crée un compte sur <a href=\"https://elevenlabs.io\">elevenlabs.io</a>."]],l:"https://elevenlabs.io/pricing"},
+{n:"ManyChat",p:"mix",c:"Gratuit jusqu'à 25 contacts, puis à partir de 29 $ par mois",w:"Quand quelqu'un commente un mot sous ton reel, il reçoit automatiquement ton lien en message privé.",y:"La technique de toutes tes vidéos. Pour KLIK, Vagabox et Shakpot.",h:[["web","Crée un compte sur <a href=\"https://manychat.com\">manychat.com</a> et connecte ton Instagram."],["web","Crée une automatisation « Commentaire → message privé » avec ton mot-clé et ton lien."]],l:"https://manychat.com/pricing",o:1},
+{n:"PlugKit",p:"paid",c:"7 jours d'essai, puis abonnement (prix non affiché)",w:"Branche Instagram, TikTok et YouTube à Claude : il publie, programme et répond en message privé aux mots-clés.",y:"Même rôle que ManyChat, mais piloté depuis Claude.",h:[["web","Crée un compte sur <a href=\"https://www.plugkit.co/fr/\">plugkit.co</a>."],["app","Paramètres → Connecteurs → Ajouter un connecteur personnalisé → colle :",["https://api.plugkit.co/mcp"]]],x:"Prends ManyChat ou PlugKit, pas les deux.",l:"https://www.plugkit.co/fr/",o:1}
+]},
+{id:"etape-6",t:"Tester et vendre",s:"Vérifier qu'une idée tient la route avant d'investir, puis parler à tes clients là où ils sont : WhatsApp.",tile:"Business",tools:[
+{n:"founder-skill",p:"free",c:"Gratuit",w:"Onze conseillers IA : un conseil d'administration, un directeur financier qui calcule ta vraie marge, et 100 clients imaginaires qui disent oui ou non à ton offre.",y:"Tester l'expansion Shakpot ou Vagabox Services avant de dépenser.",h:[["term","Télécharge-le et copie les skills :",["git clone https://github.com/Jakeschincariol/founder-skill","cp -r founder-skill/skills/* ~/.claude/skills/"]],["pr","Teste mon idée sur 5 clients imaginaires : [décris ton offre et ton prix]."]],x:"Sans Claude Code : copie le fichier SKILL.md dans une conversation. Des clients imaginaires ne remplacent pas de vrais clients.",l:"https://github.com/Jakeschincariol/founder-skill"},
+{n:"Kapso (WhatsApp)",p:"mix",c:"Gratuit : numéro de test et 2 000 messages par mois",w:"Branche la vraie API WhatsApp de Meta à Claude : envoyer des messages, automatiser des réponses, répondre aux appels.",y:"Le suivi de colis Vagabox, les commandes Shakpot, les invitations de l'app mariage.",h:[["web","Crée un compte sur <a href=\"https://kapso.com/whatsapp-claude-code\">kapso.com</a> et copie ta clé API."],["term","Installe les skills et donne ta clé (remplace par la tienne) :",["npx skills add gokapso/agent-skills","export KAPSO_API_BASE_URL=\"https://api.kapso.ai\"","export KAPSO_API_KEY=\"ta-cle-api\""]],["pr","Connecte WhatsApp à ce projet et envoie-moi un message test."]],x:"Outil encore en version de test, il change vite.",l:"https://github.com/gokapso/agent-skills"}
+]},
+{id:"bonus",t:"Bonus, hors parcours",s:"Vu dans tes vidéos, utile dans certains cas seulement.",tile:"Le reste",tools:[
+{n:"ECC (Everything Claude Code)",p:"free",c:"Gratuit",w:"Un pack géant de dizaines d'agents et centaines de skills qui remplace tout le socle de l'étape 2 d'un coup.",y:"Prends l'étape 2 ou ECC, pas les deux : ils se marchent dessus.",h:[["cc","Colle ces deux lignes :",["/plugin marketplace add https://github.com/affaan-m/ECC","/plugin install ecc@ecc"]]],x:"Lourd. Des copies piégées existent : uniquement affaan-m/ECC.",l:"https://github.com/affaan-m/ECC"},
+{n:"Claude for Open Source",p:"free",c:"Gratuit sur dossier (valeur 1 200 $)",w:"Six mois de Claude Ultra offerts aux personnes qui maintiennent des projets open source très utilisés.",y:"Peu probable pour toi aujourd'hui : tes repos sont des sites clients, pas des outils dont d'autres dépendent.",h:[["web","Lis les critères et postule sur <a href=\"https://claude.com/open-source-max\">claude.com/open-source-max</a>."]],l:"https://claude.com/open-source-max"},
+{n:"MVT (Amnesty)",p:"free",c:"Gratuit",w:"Détecte si un téléphone contient un logiciel espion. Cité dans la vidéo YouTube « 31 usages de Claude ».",y:"Un vrai plus pour ton métier chez AXEN.",h:[["term","Installe-le :",["pipx install mvt"]],["web","Suis la documentation sur <a href=\"https://docs.mvt.re\">docs.mvt.re</a>."]],l:"https://github.com/mvt-project/mvt"},
+{n:"God's Eye View",p:"free",c:"Gratuit",w:"Un globe 3D dans ton navigateur : avions, navires, satellites et séismes en direct.",y:"Un gadget, ou une inspiration pour un écran de supervision AXEN.",h:[["term","Colle ces lignes (Node 24 nécessaire) :",["git clone https://github.com/bilawalsidhu/gods-eye-view.git","cd gods-eye-view","npm ci","npm run dev"]],["web","Ouvre <b>http://localhost:4173</b>."]],l:"https://github.com/bilawalsidhu/gods-eye-view"},
+{n:"Monteur vidéo à 16 agents (vidéo 2)",p:"mix",c:"Prix inconnu",w:"Montre 16 agents qui posent sous-titres, animations et bruitages sur une vidéo. Le nom à l'écran ressemble à « EditBrief », je n'ai pas pu le confirmer.",y:"Attends le tuto avant de juger.",h:[["web","Commente « EDIT » sous la vidéo de @bradley.pep pour recevoir le tuto."]],l:"https://www.instagram.com/bradley.pep/"}
+]}
 ];
 const TIPS=[
-["Le mot-clé en commentaire","Instagram n'autorise pas de lien cliquable dans un reel. Les créateurs demandent un mot en commentaire, un automate envoie le lien en DM, et l'engagement fait pousser la vidéo par l'algorithme. C'est la technique de presque toutes tes vidéos (v17).","ManyChat, PlugKit"],
-["Trial reels + e-mail","Publier des versions test d'un reel, puis faire envoyer un guide aux commentateurs contre leur e-mail pour construire une liste (v27).","Content Factory, ManyChat"],
-["Deux cerveaux pour coder","Un modèle local ou gratuit pour les tâches longues et répétitives, Opus pour la planification et les choix difficiles (v03, v15).","claude-code-local, FreeLLMAPI"],
-["Tester avant de lancer","Faire juger l'idée par un panel simulé, en commençant par 5 acheteurs. Sans Claude Code, coller le fichier SKILL.md dans une conversation suffit (v11).","founder-skill"],
-["Tes conversations deviennent des skills","Quand une méthode marche, la transformer en skill pour ne plus la réexpliquer (v06).","Skill Creator"],
-["Analyser avant de copier","Décortiquer une vidéo virale plan par plan, puis la refaire avec tes propres images, sans réutiliser visages ni musique d'autrui (v09).","rea-video"],
-["Comparer le prix par seconde","Le coût d'une vidéo IA dépend du modèle, de la durée, de la résolution et des essais ratés : compare toujours au prix par seconde (v05).","Higgsfield"],
-["Le prompt de conformité","Demander à Claude pages légales, cookies, consentement, accessibilité, textes alternatifs et contrastes en une seule passe (v24).","Checklist légale"],
-["Le format qui retient","Les vidéos v06, v07, v27 et v28 utilisent toutes un petit personnage pixel orange en 3D, avec dialogue en sous-titres. Ce style semble produit avec des outils comme Lemo Opuscar ou HyperFrames, et c'est un bon format pour expliquer Vagabox.","Lemo Opuscar"]
+["Le mot-clé en commentaire","Instagram n'accepte pas de lien cliquable dans un reel. Les créateurs demandent un mot en commentaire, un automate envoie le lien en privé, et tous ces commentaires font monter la vidéo. C'est la technique de presque toutes tes vidéos."],
+["Des reels « test » contre des e-mails","Publier des versions test d'un reel, puis envoyer un guide gratuit aux commentateurs en échange de leur e-mail, pour construire une liste de clients."],
+["Deux cerveaux pour coder","Un modèle gratuit ou local pour les tâches longues et répétitives, Claude Opus pour réfléchir et planifier."],
+["Tester avant de lancer","Faire juger ton idée par des clients imaginaires, en commençant par 5. Ça ne remplace pas de vrais clients, mais ça montre vite les objections."],
+["Tes méthodes deviennent des skills","Quand une façon de faire marche, la transformer en skill pour ne plus jamais la réexpliquer."],
+["Analyser avant de copier","Décortiquer une vidéo virale plan par plan, puis la refaire avec tes propres images, sans reprendre visages ni musique des autres."],
+["Comparer le prix par seconde","Le coût d'une vidéo IA dépend du modèle, de la durée, de la qualité et des essais ratés. Compare toujours le prix par seconde."],
+["Les chiffres des vidéos sont du marketing","« 72 vidéos à 1 centime », « 1,4 million de vues en une nuit », « des milliards de tokens gratuits » : ce sont des accroches, pas des résultats prouvés."]
 ];
 const RED=[
-["Heretic (v18, v19)","Outil qui retire les garde-fous des modèles d'IA open source. Zone grise juridique, déjà visé par une plainte, et rien à y gagner pour tes entreprises."],
-["Générateurs de faux profils (v25)","L'annuaire OSINT4ALL mélange des outils de recherche légitimes avec des générateurs de fausses identités, de numéros de carte et de SMS jetables. Utilisés pour tromper quelqu'un, c'est de la fraude."],
-["Contourner une licence par VPN","Le guide MiniMax H3 l'évoque : c'est une violation de licence, sous ta responsabilité."],
-["Faux installeurs et faux repos","Fichiers .exe sur des repos récents peu suivis, miroirs d'ECC, jetons crypto au nom de claude-mem ou d'Agent Reach : installe uniquement depuis le compte officiel."],
-["Ton compte principal dans un scraper","Agent Reach et les automatisations Instagram peuvent faire restreindre un compte. Teste avec un compte secondaire."],
-["Passerelles exposées","OmniRoute et FreeLLMAPI gardent tes clés API : ne les ouvre jamais sur internet, garde-les sur localhost."]
+["Heretic (vidéos 18 et 19)","Retire les protections des IA open source pour leur faire dire n'importe quoi. Zone grise juridique et rien à y gagner pour tes entreprises."],
+["Les générateurs de faux profils (vidéo 25)","L'annuaire montré mélange des outils de recherche et des générateurs de fausses identités, de numéros de carte et de numéros jetables. Pour tromper quelqu'un, c'est de la fraude."],
+["Contourner une licence avec un VPN","Évoqué pour MiniMax H3 : c'est une violation de licence, à tes risques."],
+["Les faux installeurs","Fichiers .exe sur des repos récents et peu suivis, copies de repos connus, cryptos au nom d'outils célèbres : installe uniquement depuis le compte officiel."],
+["Ton compte Instagram principal","Les outils qui lisent ou publient automatiquement peuvent faire bloquer un compte. Teste d'abord avec un compte secondaire."]
 ];
-const PVG=[["Claude Code","OpenCode","Agent de code"],["Claude Design","Open Design","Design d'interface"],["Midjourney","Nano Banana","Image"],["Perplexity","ViralityAI","Recherche"],["HeyGen","Hedra","Avatar vidéo"],["Cursor","Cline","Éditeur de code"],["ElevenLabs","MiniMax (audio)","Voix"],["Higgsfield","Hailuo","Vidéo"],["Canva Pro","Vista","Visuels"],["Notion","Obsidian","Notes"],["Otter.ai Pro","Google Meet (transcription)","Transcription"],["Grammarly Pro","LanguageTool","Correction"],["Adobe Firefly Premium","Ideogram","Image"],["Zapier","n8n","Automatisation"]];
-const REP=[["01","yt-dlp","Télécharger des vidéos YouTube"],["02","Whisper","Transcription audio en texte"],["03","FFmpeg Skill","Traitement audio et vidéo"],["04","FFmpeg Skill","Conversion et montage"],["05","Gh… (nom caché)","Éditeur Markdown simple"],["06","Claude Shorts","Créer des shorts avec Claude"],["07","Three.js Skills","Graphismes 3D"],["08","T… (nom caché)","Expériences web interactives"],["09","Motion Skills","Animer n'importe quoi"],["10","Motion Skills","Motion graphics"],["11","Motion Skills","Motion graphics en JS"],["12","MotionClone","Cloner un style de mouvement"],["13","MotionClone","Cloner une animation"],["14","HyperFrames","Images vidéo de qualité"],["15","Awesome Skills","Trouver d'autres skills"]];
-const LK=[["1","ManyChat (créatrice v17)",0,"Lien de redirection trop long pour être lu ; c'est son setup ManyChat avec 30 jours offerts."],["2","YouTube : 31 cas d'usage de Claude (Thomas Berton)",1,"Description lue (page protégée) : NotebookLM, MVT, AIOS, 31 prompts gratuits."],["3","PlugKit : agence Instagram gratuite",1,"Content Skills + PlugKit, 3 étapes."],["4","Eigenflow : VoiceStudio",1,"Guide complet, prix et limites."],["5","Kapso : skills WhatsApp",1,"Repo et page lus. La communauté Skool IA.zip demande une inscription."],["6","God's Eye View",1,"Guide d'installation lu."],["7","MiniMax H3",1,"Guide lu, licence vérifiée."],["8","Checklist légale",1,"Guide lu."],["9","Reverse Engineer Any Video",1,"Guide lu."],["10","Brag",1,"Guide lu."],["11","Higgsfield : anime avec Wan 3.0 + Heretic",0,"Seul le titre est lisible, pas le tutoriel."],["12","Patreon unefilleia",0,"Page fermée (abonnés). Le skill de la vidéo v11 a été retrouvé : founder-skill."],["13","AI with Omar + 3 repos",1,"Ponytail, Agent Reach et Unslop lus. La page arabe renvoie vers une communauté Skool à rejoindre."]];
-const VID=[["v01","@mohamed_alaff (arabe)","5 plugins à installer","FreeLLMAPI, Lemo Opuscar, Ponytail, Agent Reach, SkillSpector"],["v02","@bradley.pep","16 agents montent une vidéo","Monteur IA (nom non confirmé)"],["v03","@its.abdechan","Claude Code en local","claude-code-local"],["v04","—","6 mois de Claude Ultra gratuits","Claude for Open Source"],["v05","@evolving.ai","MAGI-2 contre Seedance 2.5","Higgsfield"],["v06","@theomenardi","5 skills pour s'équiper","Ponytail, Napkin, claude-mem, Awesome DESIGN.md, Skill Creator"],["v07","@theomenardi","Des pirates gentils testent ton app","Strix"],["v08","@grantisbuff","Agent de code 100 % gratuit","Freebuff"],["v09","—","Copier n'importe quelle vidéo","rea-video"],["v10","@sam.tikomate","72 vidéos UGC avec Fable 5","Affirmation non vérifiable"],["v11","@unefille.ia","1 idée contre 100 clients","founder-skill"],["v12","@abyane_nb","7,4 milliards de tokens gratuits","FreeLLMAPI"],["v13","—","Clone open source d'ElevenLabs","VoiceStudio"],["v14","@omar.alhamaydeh (arabe)","25 plugins Claude Code","Ponytail, Agent Reach, Unslop, Elephant-Goldfish, Claude Code Setup"],["v15","@abyane_nb","Ta session ne s'arrête plus","OmniRoute"],["v16","@melvynxdev","1 dev, 72 agents","ECC"],["v17","—","Le mot-clé en commentaire","ManyChat"],["v18","—","Outil de contournement","Heretic (déconseillé)"],["v19","—","Suite de v18","Heretic (déconseillé)"],["v20","@theo.ge0","GEO : être cité par les IA","Howseen"],["v21","—","Claude sur WhatsApp","Kapso"],["v22","—","Vidéo de lancement en 10 min","brag"],["v23","—","Agence Instagram gratuite","Content Skills, PlugKit"],["v24","—","Le prompt anti-amende","Checklist légale"],["v25","@madameb0nplan","Annuaire OSINT","OSINT4ALL (déconseillé)"],["v26","—","Vidéo gratuite chinoise","MiniMax H3"],["v27","@omarontape","20 reels, 52 000 commentaires","Automatisation commentaires"],["v28","@alloprospect","Claude prend ton Instagram","Higgsfield MCP"],["v29","@its.abdechan","Vidéo IA illimitée en local","Wan2GP"]];
+const PVG=[["Claude Code","OpenCode","Coder"],["Claude Design","Open Design","Design"],["Midjourney","Nano Banana","Images"],["Perplexity","ViralityAI","Recherche"],["HeyGen","Hedra","Avatars vidéo"],["Cursor","Cline","Coder"],["ElevenLabs","MiniMax (audio)","Voix"],["Higgsfield","Hailuo","Vidéo"],["Canva Pro","Vista","Visuels"],["Notion","Obsidian","Notes"],["Otter.ai Pro","Google Meet","Transcription"],["Grammarly Pro","LanguageTool","Correction"],["Adobe Firefly","Ideogram","Images"],["Zapier","n8n","Automatisation"]];
+const REP=[["1","yt-dlp","Télécharger des vidéos YouTube"],["2","Whisper","Transformer l'audio en texte"],["3","FFmpeg Skill","Traiter l'audio et la vidéo"],["4","FFmpeg Skill","Convertir et monter"],["5","Gh… (caché)","Éditeur de texte simple"],["6","Claude Shorts","Créer des shorts"],["7","Three.js Skills","Graphismes 3D"],["8","T… (caché)","Pages web interactives"],["9","Motion Skills","Animer n'importe quoi"],["10","Motion Skills","Animations graphiques"],["11","Motion Skills","Animations en JavaScript"],["12","MotionClone","Copier un style de mouvement"],["13","MotionClone","Copier une animation"],["14","HyperFrames","Images vidéo de qualité"],["15","Awesome Skills","Trouver d'autres skills"]];
+const LK=[["1","ManyChat (vidéo 17)","Non","Lien trop long pour être ouvert."],["2","YouTube : 31 usages de Claude","Oui","NotebookLM, MVT, 31 prompts gratuits."],["3","PlugKit","Oui","Content Factory + PlugKit."],["4","VoiceStudio","Oui","Guide complet."],["5","Kapso WhatsApp","Oui","Repo et offre gratuite."],["6","God's Eye View","Oui","Guide d'installation."],["7","MiniMax H3","Oui","Guide et licence."],["8","Checklist légale","Oui","Guide et prompt."],["9","rea-video","Oui","Guide complet."],["10","brag","Oui","Guide complet."],["11","Higgsfield anime + Heretic","Non","Seul le titre est lisible."],["12","Patreon unefilleia","Non","Réservé aux abonnés ; l'outil retrouvé est founder-skill."],["13","AI with Omar + 3 repos","Oui","Ponytail, Agent Reach, Unslop."]];
+const VID=[["1","@mohamed_alaff","5 plugins","FreeLLMAPI, Lemo Opuscar, Ponytail, Agent Reach, SkillSpector"],["2","@bradley.pep","16 agents montent une vidéo","Monteur non confirmé"],["3","@its.abdechan","Claude Code en local","claude-code-local"],["4","—","6 mois de Claude gratuits","Claude for Open Source"],["5","@evolving.ai","MAGI-2 contre Seedance","Higgsfield"],["6","@theomenardi","5 skills","Ponytail, Napkin, claude-mem, DESIGN.md, Skill Creator"],["7","@theomenardi","Hackers gentils","Strix"],["8","@grantisbuff","Agent de code gratuit","Freebuff"],["9","—","Copier une vidéo","rea-video"],["10","@sam.tikomate","72 vidéos UGC","Non vérifiable"],["11","@unefille.ia","1 idée contre 100 clients","founder-skill"],["12","@abyane_nb","Tokens gratuits","FreeLLMAPI"],["13","—","Clone d'ElevenLabs","VoiceStudio"],["14","@omar.alhamaydeh","25 plugins","Ponytail, Agent Reach, Unslop, Elephant-Goldfish, Claude Code Setup"],["15","@abyane_nb","Session sans limite","OmniRoute"],["16","@melvynxdev","72 agents","ECC"],["17","—","Mot-clé en commentaire","ManyChat"],["18","—","Contournement","Heretic (à éviter)"],["19","—","Suite de la 18","Heretic (à éviter)"],["20","@theo.ge0","Être cité par les IA","Howseen"],["21","—","Claude sur WhatsApp","Kapso"],["22","—","Vidéo de lancement","brag"],["23","—","Agence Instagram","Content Factory, PlugKit"],["24","—","Prompt anti-amende","Checklist légale"],["25","@madameb0nplan","Annuaire OSINT","À éviter"],["26","—","Vidéo IA gratuite","MiniMax H3"],["27","@omarontape","Reels automatiques","Automatisation commentaires"],["28","@alloprospect","Claude gère Instagram","Higgsfield"],["29","@its.abdechan","Vidéo IA en local","Wan2GP"]];
 const $=s=>document.querySelector(s);
-const cnt=k=>T.filter(t=>t.p===k).length;
-$("#figs").innerHTML=[[T.length,"outils et skills"],[cnt("free"),"gratuits"],[cnt("mix")+cnt("paid"),"payants ou freemium"],[29,"vidéos analysées"]].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join("");
-$("#route").innerHTML=ROUTE.map((r,i)=>`<div class="st"><div class="dot">${i}</div><h3>${r[0]}</h3><p>${r[1]}</p><ul>${r[2].map(x=>`<li class="${x[2]?"or":""}">${x[0]}<small>${x[1]}</small></li>`).join("")}</ul></div>`).join("");
-$("#tips").innerHTML=TIPS.map(t=>`<li><b>${t[0]}</b>${t[1]}<div class="dom" style="margin-top:6px">Outil : ${t[2]}</div></li>`).join("");
-$("#red").innerHTML=RED.map(t=>`<li><b>${t[0]}</b>${t[1]}</li>`).join("");
-$("#pvg").innerHTML=PVG.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("");
-$("#rep").innerHTML=REP.map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td><td>${r[2]}</td></tr>`).join("");
-$("#lk").innerHTML=LK.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="${r[2]?"ok":"ko"}">${r[2]?"Lu":"Non lu"}</td><td>${r[3]}</td></tr>`).join("");
-$("#vid").innerHTML=VID.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("");
-let fd="all",fp="all";
-const chips=(el,items,cur,cb)=>{el.innerHTML=items.map(([k,v])=>`<button class="chip" data-k="${k}" aria-pressed="${k===cur}">${v}</button>`).join("");el.onclick=e=>{const b=e.target.closest("button");if(!b)return;cb(b.dataset.k);for(const c of el.children)c.setAttribute("aria-pressed",c===b)}};
-chips($("#fd"),[["all","Tous les domaines"],...Object.entries(D)],fd,k=>{fd=k;render()});
-chips($("#fp"),[["all","Tous les prix"],["free","Gratuit"],["mix","Freemium"],["paid","Payant"]],fp,k=>{fp=k;render()});
-const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
-function render(){const q=norm($("#q").value.trim());const list=T.filter(t=>(fd==="all"||t.d===fd)&&(fp==="all"||t.p===fp)&&(!q||norm(t.n+" "+t.w+" "+t.y+" "+D[t.d]).includes(q)));
-$("#count").textContent=list.length+" outil"+(list.length>1?"s":"")+" affiché"+(list.length>1?"s":"");
-$("#grid").innerHTML=list.length?list.map(t=>`<article class="card"><header><div><h3>${t.n}</h3><div class="dom">${D[t.d]}${t.o?" · à choisir parmi plusieurs":""}</div></div><span class="tag ${P[t.p][1]}">${P[t.p][0]}</span></header><p><span class="k">Prix :</span> ${t.pr}</p><p>${t.w}</p><div class="you"><span class="k">Pour toi :</span> ${t.y}</div>${t.x?`<div class="warn">${t.x}</div>`:""}<div class="meta"><span>Source : ${t.s}</span><a href="${t.l}">Page officielle</a></div></article>`).join(""):`<p>Aucun outil ne correspond. <button class="chip" id="rs">Tout afficher</button></p>`;
-const rs=$("#rs");if(rs)rs.onclick=()=>{$("#q").value="";fd="all";fp="all";for(const c of document.querySelectorAll(".grp .chip"))c.setAttribute("aria-pressed",c.dataset.k==="all");render()}}
-$("#q").addEventListener("input",render);
-render();
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+$("#route").innerHTML=`<a class="tile go" href="#mots"><b>?</b><strong>Les mots</strong><span>Commence ici</span></a>`+ST.map((s,i)=>`<a class="tile" href="#${s.id}"><b>${s.id==="bonus"?"+":i}</b><strong>${s.t}</strong><span>${s.tile} · ${s.tools.length} outil${s.tools.length>1?"s":""}</span></a>`).join("");
+$("#nav").innerHTML=[["mots","Les mots"],...ST.map((s,i)=>[s.id,s.id==="bonus"?"Bonus":"Étape "+i]),["astuces","Astuces"],["eviter","À éviter"],["plus","Plus"]].map(([h,t])=>`<a href="#${h}">${t}</a>`).join("");
+const step=h=>{const [k,txt,code]=h;return `<li><span class="lab ${LB[k][1]}">${LB[k][0]}</span>${k==="pr"?"":txt}${k==="pr"?`<div class="code">${esc(txt)}<button class="cp" type="button">Copier</button></div>`:""}${code?`<div class="code">${code.map(esc).join("\n")}<button class="cp" type="button">Copier</button></div>`:""}</li>`};
+$("#stages").innerHTML=ST.map((s,i)=>`<section class="band stage${i%2?" soft":""}" id="${s.id}"><div class="in"><div class="head"><div class="num">${s.id==="bonus"?"+":i}</div><div><h2>${s.t}</h2><p class="lead">${s.s}</p></div></div>${s.or?`<p class="or">${s.or}</p>`:""}<div class="sheets">${s.tools.map(t=>`<article class="sheet"><div class="top"><div><h3>${t.n}</h3><div class="cost">${t.c}</div></div><span class="price ${PR[t.p][1]}">${PR[t.p][0]}</span></div><p class="what">${t.w}</p><div class="you"><b>Pour toi :</b> ${t.y}</div><div class="how"><h4>Comment l'avoir</h4><ol>${t.h.map(step).join("")}</ol></div>${t.x?`<div class="warn"><b>Attention :</b> ${t.x}</div>`:""}${t.l?`<a class="link" href="${t.l}">Page officielle →</a>`:""}</article>`).join("")}</div></div></section>`).join("");
+$("#tips").innerHTML=TIPS.map(t=>`<div class="tip"><h3>${t[0]}</h3><p>${t[1]}</p></div>`).join("");
+$("#red").innerHTML=RED.map(t=>`<div class="tip"><h3>${t[0]}</h3><p>${t[1]}</p></div>`).join("");
+const rows=(a)=>a.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("");
+$("#pvg").innerHTML=rows(PVG);$("#rep").innerHTML=rows(REP);$("#lk").innerHTML=rows(LK);$("#vid").innerHTML=rows(VID);
+document.addEventListener("click",async e=>{const b=e.target.closest(".cp");if(!b)return;const box=b.parentElement;const txt=[...box.childNodes].filter(n=>n!==b).map(n=>n.textContent).join("").trim();try{await navigator.clipboard.writeText(txt);b.textContent="Copié"}catch(_){const r=document.createRange();r.selectNodeContents(box.firstChild);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Sélectionné"}setTimeout(()=>b.textContent="Copier",1800)});
 }
 </script>
 </body>
